@@ -1,0 +1,95 @@
+﻿<Window x:Class="PhotoDuplicateFinder.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PhotoDuplicateFinder.Desktop"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="720" Width="1100">
+
+    <Grid>
+        <!-- progress -->
+        <ProgressBar Height="25" Margin="8" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center" Minimum="0" Maximum="100"
+                         Value="{Binding Progress}" Visibility="{Binding IsScanning, Converter={StaticResource BooleanToVisibilityConverter}}" Panel.ZIndex="1"/>
+
+        <DockPanel>
+            <!-- toolbar -->
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="8" >
+                <TextBox Width="600" Margin="0,0,8,0" Text="{Binding SelectedFolder, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Ordner wählen…" Margin="0,0,8,0" Command="{Binding BrowseFolderCommand}"/>
+                <Button Content="Scan starten" Margin="0,0,8,0" Command="{Binding StartScanCommand}"/>
+                <Button Content="Abbrechen" Command="{Binding CancelCommand}" />
+            </StackPanel>
+
+            <!-- results -->
+            <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- exact duplicates -->
+                <GroupBox Header="Exakte Duplikate" Grid.Column="0" Margin="0,0,8,0">
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding ExactGroups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Expander Header="{Binding Count, StringFormat='Gruppe ({0} Bilder)'}" IsExpanded="False" Margin="0,0,0,8">
+                                        <ItemsControl ItemsSource="{Binding Images}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Margin="4" Padding="4" BorderBrush="Gainsboro" BorderThickness="1">
+                                                        <StackPanel>
+                                                            <Image Source="{Binding Thumbnail}" Width="160" Height="120" Stretch="Uniform"/>
+                                                            <TextBlock Text="{Binding Path}" TextWrapping="Wrap" Width="160" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Expander>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </GroupBox>
+
+                <!-- similar duplicates -->
+                <GroupBox Header="Ähnliche Duplikate" Grid.Column="1">
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding SimilarGroups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Expander Header="{Binding Count, StringFormat='Gruppe ({0} Bilder)'}" IsExpanded="False" Margin="0,0,0,8">
+                                        <ItemsControl ItemsSource="{Binding Images}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Margin="4" Padding="4" BorderBrush="Gainsboro" BorderThickness="1">
+                                                        <StackPanel>
+                                                            <Image Source="{Binding Thumbnail}" Width="160" Height="120" Stretch="Uniform"/>
+                                                            <TextBlock Text="{Binding Path}" TextWrapping="Wrap" Width="160" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Expander>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </GroupBox>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>
